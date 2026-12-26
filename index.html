@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaSkill — Лендинг-отчёт по отделу обработки обращений</title>
+  <meta name="description" content="Аналитический отчёт NovaSkill: поток обращений, воронка, нагрузка команды и расчёт собственного отдела продаж." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232f9e7a'/%3E%3Ctext x='18' y='25' font-family='Arial' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative background -->
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="NovaSkill на главную">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NovaSkill</span>
+        <span class="brand-tag">отчёт</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#metrics" class="nav-link">Показатели</a>
+        <a href="#funnel" class="nav-link">Воронка</a>
+        <a href="#team" class="nav-link">Команда</a>
+        <a href="#plan" class="nav-link">Расчёт штата</a>
+        <a href="#conclusion" class="nav-link nav-link-accent">Вывод</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>Аналитика отдела продаж · июнь–август 2026</p>
+          <h1>Пора ли NovaSkill <span class="text-accent">собирать свой отдел</span> обработки обращений?</h1>
+          <p class="hero-lead">
+            Разобрали поток лидов после вебинаров, скорость реакции, воронку и нагрузку аутсорс-команды.
+            На основе данных — прозрачный расчёт штата и управленческая рекомендация.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#plan">Смотреть расчёт штата</a>
+            <button class="btn btn-ghost" id="openRecHero" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Показать рекомендацию
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Период наблюдения: 3 месяца</span>
+            </div>
+            <div class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Источник: CRM, телефония, платформа курса</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Ключевой сигнал</p>
+                <h3 class="panel-title">Спрос растёт быстрее, чем успевает команда</h3>
+              </div>
+              <span class="badge badge-warn">требует решения</span>
+            </div>
+            <div class="signal-list">
+              <div class="signal">
+                <div class="signal-icon signal-icon-mint">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 14l4-4 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="signal-value">+91%</p>
+                  <p class="signal-text">рост новых контактов за 3 месяца (92 → 176 в день)</p>
+                </div>
+              </div>
+              <div class="signal">
+                <div class="signal-icon signal-icon-peach">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="signal-value">64%</p>
+                  <p class="signal-text">обращений приходят в пиковые 4 часа (18:30–22:30)</p>
+                </div>
+              </div>
+              <div class="signal">
+                <div class="signal-icon signal-icon-sky">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 8h2a2 2 0 1 1 0 4h-2M3 8h14v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 3v3M12 3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="signal-value">6,2 ч</p>
+                  <p class="signal-text">реальной активности менеджера при потребности ~7 ч на смену</p>
+                </div>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <span class="foot-note">Отдел работает 7 дней в неделю, без выходных</span>
+              <span class="foot-pill">аутсорс</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- KPI METRICS -->
+    <section class="section" id="metrics">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>Ключевые показатели</p>
+            <h2>Поток обращений <span class="text-accent">растёт каждый месяц</span></h2>
+            <p class="section-lead">Новые контакты приходят после вебинаров. Пик нагрузки — в день запуска, дальше — стабильный тёплый хвост.</p>
+          </div>
+          <div class="period-switch" role="radiogroup" aria-label="Выбор периода">
+            <button class="period-btn" data-period="jun" role="radio" aria-checked="false">Июнь</button>
+            <button class="period-btn" data-period="jul" role="radio" aria-checked="false">Июль</button>
+            <button class="period-btn active" data-period="aug" role="radio" aria-checked="true">Август</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Новых контактов в день</span>
+              <span class="kpi-icon kpi-icon-mint">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M19 8v6M22 11h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiContacts">176</div>
+            <p class="kpi-delta delta-up" id="kpiContactsDelta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>+39% к июлю</span>
+            </p>
+            <p class="kpi-note">средний поток в выбранный месяц</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Горячих заявок в день</span>
+              <span class="kpi-icon kpi-icon-peach">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2s5 4.5 5 9.5a5 5 0 0 1-10 0C7 6.5 12 2 12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiHot">18</div>
+            <p class="kpi-delta delta-up" id="kpiHotDelta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>+29% к июлю</span>
+            </p>
+            <p class="kpi-note">лиды с высоким намерением купить</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Пиковая нагрузка (макс.)</span>
+              <span class="kpi-icon kpi-icon-sky">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value">690</div>
+            <p class="kpi-delta delta-neutral">
+              <span>контактов в день пика</span>
+            </p>
+            <p class="kpi-note">в среднем в день запуска — 420 контактов</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Пиковых заявок в день</span>
+              <span class="kpi-icon kpi-icon-lilac">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 10-12h-7l0 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value">86</div>
+            <p class="kpi-delta delta-neutral">
+              <span>максимум горячих заявок</span>
+            </p>
+            <p class="kpi-note">требует мгновенной реакции в моменте</p>
+          </article>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Динамика по месяцам</h3>
+              <p class="chart-sub">Среднее число контактов и горячих заявок в день</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="legend-dot dot-mint"></i>Контакты</span>
+              <span class="legend-item"><i class="legend-dot dot-peach"></i>Горячие заявки</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-y-axis" aria-hidden="true">
+              <span>200</span><span>150</span><span>100</span><span>50</span><span>0</span>
+            </div>
+            <div class="chart-area" id="mainChart">
+              <div class="chart-gridlines" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="chart-groups">
+                <div class="chart-group" data-month="jun">
+                  <div class="bars">
+                    <div class="bar bar-mint" style="height:46%" data-value="92"><span class="bar-tip">92</span></div>
+                    <div class="bar bar-peach" style="height:10%" data-value="9"><span class="bar-tip">9</span></div>
+                  </div>
+                  <span class="bar-label">Июнь</span>
+                </div>
+                <div class="chart-group" data-month="jul">
+                  <div class="bars">
+                    <div class="bar bar-mint" style="height:63.5%" data-value="127"><span class="bar-tip">127</span></div>
+                    <div class="bar bar-peach" style="height:14%" data-value="14"><span class="bar-tip">14</span></div>
+                  </div>
+                  <span class="bar-label">Июль</span>
+                </div>
+                <div class="chart-group" data-month="aug">
+                  <div class="bars">
+                    <div class="bar bar-mint" style="height:88%" data-value="176"><span class="bar-tip">176</span></div>
+                    <div class="bar bar-peach" style="height:18%" data-value="18"><span class="bar-tip">18</span></div>
+                  </div>
+                  <span class="bar-label">Август</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="chart-footnote">* В среднем в день запуска — 420 новых контактов (максимум 690). Пиковое число горячих заявок за день — 86. В августе одна горячая заявка приходилась примерно на 9,8 нового тёплого контакта.</p>
+        </div>
+      </div>
+    </section>
+    <!-- FLOW / LOAD -->
+    <section class="section section-soft" id="flow">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Когда приходит поток</p>
+          <h2>Основная нагрузка — <span class="text-accent">вечером и без выходных</span></h2>
+          <p class="section-lead">Распределение обращений по времени напрямую влияет на график и размер команды.</p>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card-head">
+              <h3>Распределение обращений по времени суток</h3>
+              <span class="pill-soft">типичный день</span>
+            </div>
+            <div class="daypart-list">
+              <div class="daypart">
+                <div class="daypart-row">
+                  <span class="daypart-label">День (до 18:30)</span>
+                  <span class="daypart-val">36%</span>
+                </div>
+                <div class="track"><div class="fill fill-mint" style="width:36%"></div></div>
+              </div>
+              <div class="daypart daypart-peak">
+                <div class="daypart-row">
+                  <span class="daypart-label"><span class="peak-dot"></span>Пик 18:30–22:30</span>
+                  <span class="daypart-val daypart-val-accent">64%</span>
+                </div>
+                <div class="track track-peak"><div class="fill fill-peach" style="width:64%"></div></div>
+                <p class="daypart-note">2 из 3 обращений приходятся на 4 вечерних часа</p>
+              </div>
+              <div class="daypart">
+                <div class="daypart-row">
+                  <span class="daypart-label">Ночь / раннее утро (после 22:30)</span>
+                  <span class="daypart-val">в пределах остатка</span>
+                </div>
+                <div class="track"><div class="fill fill-sky" style="width:8%"></div></div>
+              </div>
+            </div>
+            <div class="flow-insight">
+              <div class="flow-insight-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.3 4.5l-7.4 12.8A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.7-2.7l-7.4-12.8a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <p><strong>Риск:</strong> если в пиковое окно не хватает рук, самые «горячие» лиды остывают первыми — именно вечером люди готовы принимать решение.</p>
+            </div>
+          </div>
+
+          <div class="flow-stats">
+            <div class="stat-tile">
+              <div class="stat-tile-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="stat-tile-value">7 дней</p>
+                <p class="stat-tile-label">в неделю отдел обрабатывает заявки, без выходных</p>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-icon stat-tile-icon-peach">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 10-12h-7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p class="stat-tile-value">2 дня</p>
+                <p class="stat-tile-label">обычно длится пиковая нагрузка после запуска</p>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-icon stat-tile-icon-sky">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p class="stat-tile-value">9,8 → 1</p>
+                <p class="stat-tile-label">новых тёплых контактов на 1 горячую заявку в августе</p>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-icon stat-tile-icon-lilac">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="stat-tile-value">до 22:30</p>
+                <p class="stat-tile-label">нужно надёжное покрытие вечернего окна каждый день</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TEAM -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>Текущая аутсорс-команда</p>
+            <h2>Людей в штате достаточно, <span class="text-accent">скорости — нет</span></h2>
+            <p class="section-lead">На среднем потоке у команды есть запас по часам. Но вечерняя концентрация и ручная обработка съедают скорость ответа.</p>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-metrics">
+            <div class="metric-row">
+              <div class="metric-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <div class="metric-row-body">
+                <div class="metric-row-top"><span class="metric-row-label">Менеджеров в штате</span><span class="metric-row-value">12</span></div>
+                <div class="metric-row-bar"><div class="metric-row-fill fill-mint" style="width:100%"></div></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M22 11h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <div class="metric-row-body">
+                <div class="metric-row-top"><span class="metric-row-label">Среднее количество менеджеров в смене</span><span class="metric-row-value">9,2</span></div>
+                <div class="metric-row-bar"><div class="metric-row-fill fill-sky" style="width:76.7%"></div></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.15 12.81 19.8 19.8 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.7"/></svg></div>
+              <div class="metric-row-body">
+                <div class="metric-row-top"><span class="metric-row-label">Попыток звонка на менеджера в день</span><span class="metric-row-value">96</span></div>
+                <div class="metric-row-bar"><div class="metric-row-fill fill-peach" style="width:72%"></div></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="metric-row-body">
+                <div class="metric-row-top"><span class="metric-row-label">Сообщений на менеджера в день</span><span class="metric-row-value">118</span></div>
+                <div class="metric-row-bar"><div class="metric-row-fill fill-lilac" style="width:84%"></div></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <div class="metric-row-body">
+                <div class="metric-row-top"><span class="metric-row-label">Телефон полностью (включая гудки)</span><span class="metric-row-value">128 мин/день</span></div>
+                <div class="metric-row-bar"><div class="metric-row-fill fill-mint" style="width:53%"></div></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20V10M18 20V4M6 20v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <div class="metric-row-body">
+                <div class="metric-row-top"><span class="metric-row-label">Зафиксированная активность</span><span class="metric-row-value">6,2 ч / день</span></div>
+                <div class="metric-row-bar"><div class="metric-row-fill fill-peach" style="width:62%"></div></div>
+                <p class="metric-row-hint">при нормативе ~7 полезных часов на смену</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="speed-card">
+            <div class="speed-card-head">
+              <h3>Скорость обработки</h3>
+              <span class="badge badge-warn">узкое место</span>
+            </div>
+            <div class="speed-bars">
+              <div class="speed-bar-item">
+                <div class="speed-bar-top">
+                  <span>Медиана первого касания</span>
+                  <span class="speed-bar-val">8 ч 40 мин</span>
+                </div>
+                <div class="track track-lg"><div class="fill fill-sky" style="width:92%"></div></div>
+                <p class="speed-bar-note">почти целый рабочий день до первого ответа</p>
+              </div>
+              <div class="speed-bar-item">
+                <div class="speed-bar-top">
+                  <span>Ответили в течение 15 минут</span>
+                  <span class="speed-bar-val speed-bar-val-bad">6%</span>
+                </div>
+                <div class="track track-lg"><div class="fill fill-peach" style="width:6%"></div></div>
+                <p class="speed-bar-note">критически мало для вебинарных заявок</p>
+              </div>
+              <div class="speed-bar-item">
+                <div class="speed-bar-top">
+                  <span>Ответили в течение 3 рабочих часов</span>
+                  <span class="speed-bar-val">34%</span>
+                </div>
+                <div class="track track-lg"><div class="fill fill-mint" style="width:34%"></div></div>
+                <p class="speed-bar-note">2/3 лидов ждут дольше или не получают ответ</p>
+              </div>
+            </div>
+
+            <div class="bot-block">
+              <div class="bot-ring-wrap">
+                <svg class="bot-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" class="bot-ring-track"/>
+                  <circle cx="60" cy="60" r="52" class="bot-ring-fill" id="botRing" style="stroke-dasharray: 327; stroke-dashoffset: 114;"/>
+                </svg>
+                <div class="bot-ring-center">
+                  <span class="bot-ring-val">65%</span>
+                </div>
+              </div>
+              <div class="bot-block-text">
+                <p class="bot-block-title">Сообщений сначала обрабатывает только бот</p>
+                <p class="bot-block-desc">До живого человека доходит позже — или не доходит вовсе. Это главный разрыв между объёмом входящих и реальными продажами.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FUNNEL -->
+    <section class="section section-soft" id="funnel">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>Воронка и конверсия</p>
+            <h2>Где теряются <span class="text-accent">деньги</span></h2>
+            <p class="section-lead">Сравните путь от контакта до оплаты для тёплых контактов и горячих заявок. Переключатель меняет цифры и подсветку узкого места.</p>
+          </div>
+          <div class="funnel-switch" role="radiogroup" aria-label="Тип воронки">
+            <button class="funnel-btn active" data-funnel="warm" role="radio" aria-checked="true">Тёплые контакты</button>
+            <button class="funnel-btn" data-funnel="hot" role="radio" aria-checked="false">Горячие заявки</button>
+          </div>
+        </div>
+
+        <div class="funnel-layout">
+          <div class="funnel-card">
+            <div class="funnel-steps" id="funnelSteps">
+              <div class="funnel-step">
+                <div class="funnel-step-info">
+                  <span class="funnel-step-name">Входящий поток</span>
+                  <span class="funnel-step-note" id="funnelNote0">на 100 новых контактов</span>
+                </div>
+                <div class="funnel-bar-wrap">
+                  <div class="funnel-bar fill-mint" id="funnelBar0" style="width:100%"><span class="funnel-bar-val" id="funnelVal0">100</span></div>
+                </div>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-step-info">
+                  <span class="funnel-step-name">Начали диалог</span>
+                  <span class="funnel-step-note" id="funnelNote1">64 из 100 контактов</span>
+                </div>
+                <div class="funnel-bar-wrap">
+                  <div class="funnel-bar fill-sky" id="funnelBar1" style="width:64%"><span class="funnel-bar-val" id="funnelVal1">64</span></div>
+                </div>
+                <p class="funnel-drop" id="funnelDrop1">−36% не дождались / не вступили в диалог</p>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-step-info">
+                  <span class="funnel-step-name">Оформили заказ или внесли деньги</span>
+                  <span class="funnel-step-note" id="funnelNote2">18 из 100 контактов</span>
+                </div>
+                <div class="funnel-bar-wrap">
+                  <div class="funnel-bar fill-lilac" id="funnelBar2" style="width:18%"><span class="funnel-bar-val" id="funnelVal2">18</span></div>
+                </div>
+                <p class="funnel-drop" id="funnelDrop2">−72% от начала диалога</p>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-step-info">
+                  <span class="funnel-step-name">Полностью оплатили за 14 дней</span>
+                  <span class="funnel-step-note" id="funnelNote3">7 из 100 контактов</span>
+                </div>
+                <div class="funnel-bar-wrap">
+                  <div class="funnel-bar fill-peach" id="funnelBar3" style="width:7%"><span class="funnel-bar-val" id="funnelVal3">7</span></div>
+                </div>
+                <p class="funnel-drop" id="funnelDrop3">конверсия в оплату 7%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="funnel-side">
+            <div class="insight-card insight-card-accent">
+              <div class="insight-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <p class="insight-card-label">Главное узкое место</p>
+              <h3 class="insight-card-title" id="insightTitle">Потеря на первом касании</h3>
+              <p class="insight-card-text" id="insightText">36% тёплых контактов не начинают диалог. При потоке 176 контактов в день это ~63 человека ежедневно, которые не получают вовремя человеческий ответ.</p>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon icon-mint">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <p class="insight-card-label">Потенциал</p>
+              <h3 class="insight-card-title">Горячие заявки конвертируются в 6× лучше</h3>
+              <p class="insight-card-text">61% горячих заявок оформляют заказ или вносят деньги, 43% полностью оплачивают за 14 дней — против 18% и 7% у тёплых. Каждый пропущенный «горячий» лид = потерянная выручка с высокой вероятностью.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CALCULATOR / PLAN -->
+    <section class="section" id="plan">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Расчёт собственного штата</p>
+          <h2>Сколько менеджеров <span class="text-accent">нужно на самом деле</span></h2>
+          <p class="section-lead">Модель считает потребность по нагрузке. Двигайте ползунок — и смотрите, как меняется штат, покрытие и статус решения.</p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div class="control-block">
+              <div class="control-head">
+                <label class="control-label" for="managersRange">Количество менеджеров в смене</label>
+                <span class="control-value" id="managersValue">8</span>
+              </div>
+              <input type="range" id="managersRange" class="range" min="4" max="16" value="8" step="1" />
+              <div class="range-scale"><span>4</span><span>8</span><span>12</span><span>16</span></div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-head">
+                <label class="control-label" for="scenarioSelect">Сценарий нагрузки</label>
+              </div>
+              <div class="select-wrap">
+                <select id="scenarioSelect" class="select">
+                  <option value="avg">Средний день (176 контактов)</option>
+                  <option value="launch">День запуска (420 контактов)</option>
+                  <option value="peak">Абсолютный пик (690 контактов)</option>
+                </select>
+              </div>
+              <p class="control-hint" id="scenarioHint">Средний дневной поток августа. Базовый сценарий для планирования.</p>
+            </div>
+
+            <div class="control-block control-block-toggles">
+              <p class="control-label">Параметры модели</p>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggleReserve" class="toggle-input" checked />
+                <span class="toggle-ui" aria-hidden="true"></span>
+                <span class="toggle-text">
+                  <span class="toggle-title">Резерв на отпуск / болезнь</span>
+                  <span class="toggle-desc">+20% к штату (коэффициент подмены)</span>
+                </span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="togglePeak" class="toggle-input" checked />
+                <span class="toggle-ui" aria-hidden="true"></span>
+                <span class="toggle-text">
+                  <span class="toggle-title">Показать вечерний пик в расчёте</span>
+                  <span class="toggle-desc">64% обращений за 4 часа → отдельная потребность в окне 18:30–22:30</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="assumptions">
+              <p class="assumptions-title">Допущения расчёта</p>
+              <ul class="assumptions-list">
+                <li>Текущий поток: ~48 часов полезной работы в день.</li>
+                <li>1 менеджер = ~7 полезных часов за смену.</li>
+                <li>Отдел работает 7 дней в неделю, 6 смен в неделю на сотрудника.</li>
+                <li>График 5/2 не подходит без увеличения штата.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="result-cards">
+              <div class="result-card">
+                <p class="result-label">Нужно менеджеров в смену</p>
+                <p class="result-value" id="resNeeded">7</p>
+                <p class="result-note" id="resNeededNote">при среднем потоке</p>
+              </div>
+              <div class="result-card">
+                <p class="result-label">Базовый штат (5/2)</p>
+                <p class="result-value" id="res52">10</p>
+                <p class="result-note">чтобы закрыть 7 дней</p>
+              </div>
+              <div class="result-card result-card-accent">
+                <p class="result-label">Штат с резервом (5/2)</p>
+                <p class="result-value" id="res52Reserve">12</p>
+                <p class="result-note">отпуска, болезни, пики (+20%)</p>
+              </div>
+              <div class="result-card">
+                <p class="result-label">Штат 2/2 + резерв</p>
+                <p class="result-value" id="res22Reserve">17</p>
+                <p class="result-note">2 смены по 7 + подмена</p>
+              </div>
+            </div>
+
+            <div class="coverage-card">
+              <div class="coverage-head">
+                <div>
+                  <p class="coverage-label">Покрытие нагрузки выбранным числом менеджеров</p>
+                  <p class="coverage-sub" id="coverageSub">8 менеджеров в смене × 7 ч = 56 ч / день</p>
+                </div>
+                <p class="coverage-percent" id="coveragePercent">117%</p>
+              </div>
+              <div class="coverage-track">
+                <div class="coverage-fill" id="coverageFill" style="width:100%"></div>
+                <div class="coverage-marker" style="left:66.7%"><span>100%</span></div>
+              </div>
+              <div class="coverage-scale">
+                <span>0%</span><span>50%</span><span>100%</span><span>150%</span>
+              </div>
+            </div>
+
+            <div class="verdict" id="verdict">
+              <div class="verdict-icon" id="verdictIcon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+              <div class="verdict-body">
+                <p class="verdict-status" id="verdictStatus">Баланс</p>
+                <p class="verdict-text" id="verdictText">8 менеджеров в смене закрывают средний поток с запасом. Для пиков запуска нужна подстраховка: дежурный слот или гибкие доп. смены.</p>
+              </div>
+            </div>
+
+            <div class="calc-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <p>Расчёт — оценочная модель на основе данных из задания. Перед внедрением стоит уточнить среднюю длительность обработки одного контакта и долю повторных касаний.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CONCLUSION -->
+    <section class="section section-conclusion" id="conclusion">
+      <div class="container">
+        <div class="conclusion-grid">
+          <div class="conclusion-main">
+            <p class="eyebrow"><span class="dot"></span>Управленческий вывод</p>
+            <h2>Переходить к собственной команде — <span class="text-accent">да, поэтапно</span></h2>
+            <p class="conclusion-lead">
+              Текущая аутсорс-модель справляется с объёмом «на бумаге», но проигрывает в самом важном для вебинарных продаж — скорости первого контакта и контроле качества в пиковые часы.
+            </p>
+
+            <div class="conclusion-points">
+              <div class="point">
+                <div class="point-icon point-icon-bad">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="point-title">Почему аутсорс сейчас не дотягивает</p>
+                  <p class="point-text">Только 6% ответов в первые 15 минут, 65% сообщений закрывает бот, 36% тёплых контактов не доходят до диалога. При растущем потоке (+91% за 3 месяца) это прямая потеря выручки.</p>
+                </div>
+              </div>
+              <div class="point">
+                <div class="point-icon point-icon-good">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <p class="point-title">Что даст собственная команда</p>
+                  <p class="point-text">Контроль SLA (ответ до 5–10 минут в пик), единые скрипты, обучение под продукт NovaSkill, управление вечерней сменой и прозрачная ответственность за конверсию.</p>
+                </div>
+              </div>
+              <div class="point">
+                <div class="point-icon point-icon-info">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="point-title">Как переходить безопасно</p>
+                  <p class="point-text">Не резкий обрыв, а гибридный переход за 6–8 недель: своя команда забирает вечерний пик и горячие заявки, аутсорс остаётся на подстраховке до выхода на стабильные KPI.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="conclusion-actions">
+              <button class="btn btn-primary" id="openRecBottom" type="button">Открыть план перехода</button>
+              <a class="btn btn-ghost" href="#plan">Вернуться к расчёту</a>
+            </div>
+          </div>
+
+          <div class="conclusion-side">
+            <div class="roadmap-card">
+              <p class="roadmap-label">Рекомендуемый план (6–8 недель)</p>
+              <ol class="roadmap">
+                <li class="roadmap-item">
+                  <span class="roadmap-num">1</span>
+                  <div>
+                    <p class="roadmap-title">Недели 1–2. Зафиксировать базу</p>
+                    <p class="roadmap-text">SLA ответа 5–10 мин, скрипты, единая CRM-воронка, контроль причины потерь.</p>
+                  </div>
+                </li>
+                <li class="roadmap-item">
+                  <span class="roadmap-num">2</span>
+                  <div>
+                    <p class="roadmap-title">Недели 3–4. Нанять ядро</p>
+                    <p class="roadmap-text">7 менеджеров на смену, график 2/2 (две смены = 14 человек), старший смены, обучение на продукте.</p>
+                  </div>
+                </li>
+                <li class="roadmap-item">
+                  <span class="roadmap-num">3</span>
+                  <div>
+                    <p class="roadmap-title">Недели 5–6. Гибрид</p>
+                    <p class="roadmap-text">Своя команда ведёт вечерний пик 18:30–22:30 и горячие заявки; аутсорс — хвост.</p>
+                  </div>
+                </li>
+                <li class="roadmap-item">
+                  <span class="roadmap-num">4</span>
+                  <div>
+                    <p class="roadmap-title">Недели 7–8. Полный переход</p>
+                    <p class="roadmap-text">Довести штат до 17 (14 по 2/2 + 3 резерв), вывести аутсорс, закрепить KPI и бонусы за скорость.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="roadmap-targets">
+                <p class="roadmap-targets-title">Целевые KPI после перехода</p>
+                <div class="targets">
+                  <span class="target-pill">&le; 5 мин первый ответ</span>
+                  <span class="target-pill">&ge; 60% ответов до 15 мин</span>
+                  <span class="target-pill">&ge; 25% до счёта (тёплые)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">N</span>
+        <div>
+          <p class="footer-name">NovaSkill</p>
+          <p class="footer-desc">Лендинг-отчёт по обработке обращений</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>Период данных: июнь–август 2026</p>
+        <p>Подготовлено на основе данных из задания</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Recommendation -->
+  <div class="modal" id="recModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="recModalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>Итоговая рекомендация</p>
+          <h2 class="modal-title" id="recModalTitle">Переходить на собственную команду</h2>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Закрыть окно">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-verdict">
+          <span class="modal-verdict-badge">Рекомендация: ДА, поэтапно</span>
+          <p class="modal-verdict-text">Сохранять аутсорс в текущем виде рискованно: поток растёт, а скорость и конверсия на первом касании проседают. Оптимально — собрать свою команду и перейти гибридно.</p>
+        </div>
+
+        <div class="modal-cols">
+          <div class="modal-block">
+            <h3 class="modal-block-title">Почему</h3>
+            <ul class="check-list">
+              <li><span class="check check-good">✓</span><span><strong>Рост спроса:</strong> +91% контактов за 3 месяца, пик до 690/день — объём уже «свой».</span></li>
+              <li><span class="check check-good">✓</span><span><strong>Деньги теряются на скорости:</strong> только 6% ответов за 15 минут, 65% сообщений берёт только бот.</span></li>
+              <li><span class="check check-good">✓</span><span><strong>Вечерний пик:</strong> 64% лидов после 18:30 — нужна управляемая вечерняя смена, а не «как получится».</span></li>
+              <li><span class="check check-good">✓</span><span><strong>Качество воронки:</strong> горячие заявки дают 43% оплат (против 7% у тёплых) — их нельзя оставлять без быстрого человека.</span></li>
+            </ul>
+          </div>
+          <div class="modal-block">
+            <h3 class="modal-block-title">Каким способом</h3>
+            <ul class="check-list">
+              <li><span class="check check-info">1</span><span><strong>Ядро смены:</strong> 7 менеджеров в смену (средний поток, 48 ч работы / 7 ч на человека).</span></li>
+              <li><span class="check check-info">2</span><span><strong>Базовый штат:</strong> 10 человек при графике 5/2 (с плавающими выходными) или 14 человек при графике 2/2 (две полноценные смены, проще для режима 7 дней).</span></li>
+              <li><span class="check check-info">3</span><span><strong>Резерв:</strong> +20% на отпуск/болезни/пики. Итог: 12 человек (5/2) или 17 человек (2/2).</span></li>
+              <li><span class="check check-info">4</span><span><strong>Гибрид 6–8 недель:</strong> своя команда берёт вечер и горячих, аутсорс — подстраховка до стабильного SLA.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="modal-kpis">
+          <div class="modal-kpi"><span class="modal-kpi-val">7</span><span class="modal-kpi-label">менеджеров в смену (средний поток)</span></div>
+          <div class="modal-kpi"><span class="modal-kpi-val">14 + 3</span><span class="modal-kpi-label">штат 2/2 + резерв (рекомендуется)</span></div>
+          <div class="modal-kpi"><span class="modal-kpi-val">&le; 5 мин</span><span class="modal-kpi-label">целевой первый ответ в пик</span></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="modalGoPlan" type="button">К расчёту штата</button>
+        <button class="btn btn-ghost" id="modalClose2" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
